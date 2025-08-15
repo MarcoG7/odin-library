@@ -25,9 +25,6 @@ function Book(name, author, pages, read = false) {
 function addBookToLibrary(name, author, pages, read = false) {
     let book = new Book(name, author, pages, read);
     myLibrary.push(book);
-
-    let book_card = createBookCard(book);
-    container.appendChild(book_card);
 }
 
 
@@ -89,17 +86,40 @@ function createBookCard(book) {
     let book_controls = document.createElement("div");
     book_controls.classList.add("book-controls");
 
-    let icon_read = createControlButton("book");
-    let icon_edit = createControlButton("edit_pen");
-    let icon_delete = createControlButton("bin");
+    let btn_read = createControlButton("book");
+    let btn_edit = createControlButton("edit_pen");
+    let btn_delete = createControlButton("bin");
 
-    book_controls.appendChild(icon_read);
-    book_controls.appendChild(icon_edit);
-    book_controls.appendChild(icon_delete);
+    btn_read.addEventListener("click", () => {
+        toggle_read(book);
+    });
+
+    book_controls.appendChild(btn_read);
+    book_controls.appendChild(btn_edit);
+    book_controls.appendChild(btn_delete);
 
     book_card.appendChild(book_controls);
 
     return book_card;
+}
+
+
+function displayBookCards() {
+    while (container.firstChild) {
+        container.removeChild(container.firstChild);
+    }
+
+    for (book of myLibrary) {
+        let book_card = createBookCard(book);
+        container.appendChild(book_card);
+    }
+}
+
+
+function toggle_read(book) {
+    book.read = !book.read;
+    console.log(book.read);
+    displayBookCards();  // not efficient at all
 }
 
 
@@ -108,3 +128,5 @@ let container = document.querySelector("#container");
 addBookToLibrary("This is title 1", "Marcus", 245, true);
 addBookToLibrary("This is title 2", "Something", 156, false);
 addBookToLibrary("Another title 3", "Hello", 834, true);
+
+displayBookCards();
