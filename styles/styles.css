@@ -6,6 +6,7 @@ body {
     font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
 }
 
+/* TOP ROW SECTION */
 .header {
     display: flex;
     justify-content: space-between;
@@ -41,6 +42,62 @@ body {
     cursor: pointer;
 }
 
+/* DIALOG FORM SECTION*/
+dialog {
+    padding: 20px;
+
+    background-color: lightsalmon;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+dialog h3 {
+    margin: 0;
+    font-size: 20px;
+    text-decoration: underline dashed;
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+}
+
+dialog form div {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-auto-rows: 50px;
+
+    align-items: center;
+}
+
+dialog form input[type="text"],
+dialog form input[type="tel"] {
+    height: 25px;
+    font-size: 16px;
+}
+
+#book_read_section {
+    display: flex;
+    gap: 15px;
+    margin-top: 16px;
+}
+
+#dialog_buttons {
+    margin-top: 30px;
+
+    display: flex;
+    justify-content: space-around;
+}
+
+#dialog_buttons button {
+    height: 30px;
+    width: 70px;
+}
+
+/* BOOK CARDS SECTION */
 #container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
