@@ -6,6 +6,41 @@ body {
     font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
 }
 
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 2px solid gray;
+
+    margin: 0 10px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-style: italic;
+}
+
+#btn_add_book {
+    width: 120px;
+    height: 45px;
+
+    background-color: rgb(255, 255, 0);
+    border: 2px solid rgb(0, 0, 0);
+    border-radius: 16px;
+
+    font-size: 18px;
+    font-weight: bold;
+    font-family: Lato, Arial, Helvetica, sans-serif;
+}
+
+#btn_add_book:hover {
+    background-color: rgb(165, 42, 42);
+    color: white;
+    cursor: pointer;
+}
+
 #container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
