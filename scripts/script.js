@@ -10,7 +10,7 @@ function Book(name, author, pages, read = false) {
     this.name = name;
     this.author = author;
     this.pages = pages;
-    this.price = read;
+    this.read = read;
 
     this.info = function() {
         if (this.read) {
@@ -56,6 +56,14 @@ function createBookCard(book) {
     // BOOK CARD
     let book_card = document.createElement("div");
     book_card.classList.add("book-card");
+
+    // Read-status (border color)
+    if (book.read) {
+        book_card.style["border-left"] = "5px solid rgba(0, 135, 0, 1)";
+    }
+    else {
+        book_card.style["border-left"] = "5px solid rgba(255, 0, 0, 1)";
+    }
 
 
     // BOOK TITLE
