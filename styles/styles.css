@@ -46,7 +46,7 @@ body {
 dialog {
     padding: 20px;
 
-    background-color: lightsalmon;
+    background-color: rgb(128, 210, 144);
 }
 
 dialog:modal {
@@ -79,6 +79,11 @@ dialog form input[type="text"],
 dialog form input[type="tel"] {
     height: 25px;
     font-size: 16px;
+}
+
+dialog form input[type="text"]:invalid,
+dialog form input[type="tel"]:invalid {
+    border: 3px solid rgb(255, 0, 0);
 }
 
 #book_read_section {

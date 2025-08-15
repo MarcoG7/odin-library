@@ -134,11 +134,54 @@ function remove_book(book) {
 
 
 let container = document.querySelector("#container");
+
 let btn_new_book = document.querySelector("#btn_new_book");
 let dialog_new_book = document.querySelector("dialog");
+let dialog_form = document.querySelector("form");
+
+let dialog_submit = document.querySelector("#dialog_btn_submit");
+let dialog_cancel = document.querySelector("#dialog_btn_cancel");
+
+let dialog_book_name = document.querySelector("#book_title");
+let dialog_book_author = document.querySelector("#book_author");
+let dialog_book_pages = document.querySelector("#book_pages");
+let dialog_book_read = document.querySelector("#book_read");
 
 btn_new_book.addEventListener("click", () => {
     dialog_new_book.showModal();
+});
+
+function resetForm() {
+    dialog_book_name.value = "";
+    dialog_book_author.value = "";
+    dialog_book_pages.value = "";
+    dialog_book_read.checked = false;
+
+}
+
+dialog_cancel.addEventListener("click", () => {
+    resetForm();
+    dialog_new_book.close();
+})
+
+dialog_submit.addEventListener("click", () => {
+    let name = dialog_book_name.value;
+    let author = dialog_book_author.value;
+    let pages = dialog_book_pages.value;
+    let read = dialog_book_read.checked;
+
+    if (name == "" || author == "" || pages == "") {
+        alert("Fields are required");
+        dialog_book_name.setAttribute("aria-invalid", "true");
+        dialog_book_author.setAttribute("aria-invalid", "true");
+        dialog_book_pages.setAttribute("aria-invalid", "true");
+    } else {        
+        addBookToLibrary(name, author, pages, read);
+        displayBookCards();
+        
+        resetForm();
+        dialog_new_book.close();
+    }
 });
 
 addBookToLibrary("This is title 1", "Marcus", 245, true);
