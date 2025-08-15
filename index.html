@@ -9,86 +9,44 @@
     <body>
         <div class="header">
             <h1>Book Library</h1>
-            <button id="btn_add_book" type="button">Add Book</button>
+            <button id="btn_new_book" type="button">New Book</button>
+
+            <dialog>
+                <h3>Add a new book</h3>
+                <form>
+                    <div id="book_title_section">
+                        <label for="book_name">Book title:</label>
+                        <input type="text" id="book_title" />
+                    </div>
+
+                    <div id="book_author_section">
+                        <label for="book_author">Book author:</label>
+                        <input type="text" id="book_author" />
+                    </div>
+
+                    <div id="book_pages_section">
+                        <label for="book_pages"># of pages:</label>
+                        <input type="text" id="book_pages" />
+                    </div>
+
+                    <div id="book_read_section">
+                        <label for="book_read">Read?</label>
+                        <input type="checkbox" for="book_read" />
+                    </div>
+
+                    <div>
+                        <button type="button" id="dialog_btn_cancel">
+                            Cancel
+                        </button>
+                        <button type="submit" id="dialog_btn_submit">
+                            Submit
+                        </button>
+                    </div>
+                </form>
+            </dialog>
         </div>
 
-        <div id="container">
-            <!-- <div class="book-card">
-                <h2 class="book-title">Book title</h2>
-                <ul class="book-info-list">
-                    <li class="book-info book-author">Author: xxxxxx xxx</li>
-                    <li class="book-info book-pages">Pages: 000</li>
-                </ul>
-                <div class="book-controls">
-                    <div class="book-control-icon">
-                        <img src="assets/icons/book.svg" />
-                    </div>
-                    <div class="book-control-icon">
-                        <img src="assets/icons/edit_pen.svg" />
-                    </div>
-                    <div class="book-control-icon">
-                        <img src="assets/icons/bin.svg" />
-                    </div>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <h2 class="book-title">Book title</h2>
-                <ul class="book-info-list">
-                    <li class="book-info book-author">Author: xxxxxx xxx</li>
-                    <li class="book-info book-pages">Pages: 000</li>
-                </ul>
-                <div action="" class="book-controls">
-                    <div class="book-control-icon">
-                        <img src="assets/icons/book.svg" />
-                    </div>
-                    <div class="book-control-icon">
-                        <img src="assets/icons/edit_pen.svg" />
-                    </div>
-                    <div class="book-control-icon">
-                        <img src="assets/icons/bin.svg" />
-                    </div>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <h2 class="book-title">Book title</h2>
-                <ul class="book-info-list">
-                    <li class="book-info book-author">Author: xxxxxx xxx</li>
-                    <li class="book-info book-pages">Pages: 000</li>
-                </ul>
-                <div action="" class="book-controls">
-                    <div class="book-control-icon">
-                        <img src="assets/icons/book.svg" />
-                    </div>
-                    <div class="book-control-icon">
-                        <img src="assets/icons/edit_pen.svg" />
-                    </div>
-                    <div class="book-control-icon">
-                        <img src="assets/icons/bin.svg" />
-                    </div>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <h2 class="book-title">Book title</h2>
-                <ul class="book-info-list">
-                    <li class="book-info book-author">Author: xxxxxx xxx</li>
-                    <li class="book-info book-pages">Pages: 000</li>
-                </ul>
-                <div action="" class="book-controls">
-                    <div class="book-control-icon">
-                        <img src="assets/icons/book.svg" />
-                    </div>
-                    <div class="book-control-icon">
-                        <img src="assets/icons/edit_pen.svg" />
-                    </div>
-                    <div class="book-control-icon">
-                        <img src="assets/icons/bin.svg" />
-                    </div>
-                </div>
-            </div> -->
-        </div>
+        <div id="container"></div>
 
         <script src="./scripts/script.js" defer></script>
     </body>

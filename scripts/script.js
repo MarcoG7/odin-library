@@ -133,8 +133,13 @@ function remove_book(book) {
 }
 
 
-
 let container = document.querySelector("#container");
+let btn_new_book = document.querySelector("#btn_new_book");
+let dialog_new_book = document.querySelector("dialog");
+
+btn_new_book.addEventListener("click", () => {
+    dialog_new_book.showModal();
+});
 
 addBookToLibrary("This is title 1", "Marcus", 245, true);
 addBookToLibrary("This is title 2", "Something", 156, false);

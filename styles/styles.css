@@ -22,7 +22,7 @@ body {
     font-style: italic;
 }
 
-#btn_add_book {
+#btn_new_book {
     width: 120px;
     height: 45px;
 
@@ -35,7 +35,7 @@ body {
     font-family: Lato, Arial, Helvetica, sans-serif;
 }
 
-#btn_add_book:hover {
+#btn_new_book:hover {
     background-color: rgb(165, 42, 42);
     color: white;
     cursor: pointer;
