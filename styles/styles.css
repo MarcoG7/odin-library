@@ -47,7 +47,9 @@ dialog {
     padding: 20px;
 
     background-color: lightsalmon;
+}
 
+dialog:modal {
     display: flex;
     flex-direction: column;
     align-items: center;
