@@ -94,6 +94,10 @@ function createBookCard(book) {
         toggle_read(book);
     });
 
+    btn_delete.addEventListener("click", () => {
+        remove_book(book);
+    });
+
     book_controls.appendChild(btn_read);
     book_controls.appendChild(btn_edit);
     book_controls.appendChild(btn_delete);
@@ -121,6 +125,13 @@ function toggle_read(book) {
     console.log(book.read);
     displayBookCards();  // not efficient at all
 }
+
+
+function remove_book(book) {
+    myLibrary.splice(myLibrary.lastIndexOf(book), 1);
+    displayBookCards();
+}
+
 
 
 let container = document.querySelector("#container");
