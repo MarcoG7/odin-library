@@ -1,5 +1,6 @@
 const myLibrary = [];
 
+
 function Book(name, author, pages, read = false) {
     if (!new.target) {
         throw new Error("Must create book using 'new' operator");
@@ -24,6 +25,9 @@ function Book(name, author, pages, read = false) {
 function addBookToLibrary(name, author, pages, read = false) {
     let book = new Book(name, author, pages, read);
     myLibrary.push(book);
+
+    let book_card = createBookCard(book);
+    container.appendChild(book_card);
 }
 
 
@@ -93,11 +97,6 @@ function createBookCard(book) {
 
 let container = document.querySelector("#container");
 
-
-let book1 = new Book("This is title 1", "Marcus", 245, true);
-let book2 = new Book("This is title 2", "Something", 156, false);
-let book3 = new Book("Another title 3", "Hello", 834, true);
-
-container.appendChild(createBookCard(book1));
-container.appendChild(createBookCard(book2));
-container.appendChild(createBookCard(book3));
+addBookToLibrary("This is title 1", "Marcus", 245, true);
+addBookToLibrary("This is title 2", "Something", 156, false);
+addBookToLibrary("Another title 3", "Hello", 834, true);
