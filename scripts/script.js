@@ -1,18 +1,16 @@
 const myLibrary = [];
 
 
-function Book(name, author, pages, read = false) {
-    if (!new.target) {
-        throw new Error("Must create book using 'new' operator");
+class Book {
+    constructor(name, author, pages, read = false) {
+        this.id = crypto.randomUUID();
+        this.name = name;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
     }
 
-    this.id = crypto.randomUUID();
-    this.name = name;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-
-    this.info = function() {
+    get info() {
         if (this.read) {
             return `${this.name} by ${this.author}, ${this.pages} pages, already read`;
         } else {
